@@ -1,0 +1,3 @@
+const mongoose = require('mongoose');
+const sessionSchema = new mongoose.Schema({ sessionId: { type: String, required: true, unique: true, index: true }, status: { type: String, enum: ['ACTIVE', 'ENDED'], default: 'ACTIVE' }, nightStart: { type: Date, required: true }, nightEnd: { type: Date, required: true }, holdCapacityPerHour: { type: Number, default: 0 }, gapTimeoutMs: { type: Number, default: 0 }, nextSeq: { type: Number, default: 2 }, ruleset: { type: mongoose.Schema.Types.Mixed, required: true }, compiledRules: { type: mongoose.Schema.Types.Mixed, default: [] } }, { timestamps: true, versionKey: false });
+module.exports = mongoose.model('Session', sessionSchema);

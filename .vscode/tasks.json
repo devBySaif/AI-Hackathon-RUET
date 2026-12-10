@@ -1,0 +1,560 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run project tests",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"test"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run regression tests",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"test"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run focused tests",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--test",
+				"tests/ruleCompiler.test.js",
+				"tests/ruleEngine.test.js",
+				"tests/night0.integration.test.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify rule compiler tests",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--test",
+				"tests/ruleCompiler.test.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run MongoDB integration tests",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--test",
+				"tests/night0.integration.test.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Diagnose integration failures",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--test",
+				"--test-reporter=spec",
+				"tests/night0.integration.test.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Capture test failure details",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"-e",
+				"const cp=require('node:child_process');const r=cp.spawnSync(process.execPath,['--test','--test-reporter=tap','tests/night0.integration.test.js'],{encoding:'utf8'});console.log(r.stdout);console.error(r.stderr);process.exitCode=r.status;"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Capture integration failure output",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"-e",
+				"const cp=require(\"node:child_process\");const r=cp.spawnSync(process.execPath,[\"--test\",\"--test-reporter=tap\",\"tests/night0.integration.test.js\"],{encoding:\"utf8\"});console.log(r.stdout);console.error(r.stderr);process.exitCode=r.status;"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Save integration test output",
+			"type": "shell",
+			"command": "cmd",
+			"args": [
+				"/c",
+				"node --test --test-reporter=tap tests/night0.integration.test.js > integration-output.txt 2>&1"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run captured integration tests",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"debug-run.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Capture integration test output",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"debug-run.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run backend tests",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"test"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Capture test failure log",
+			"type": "shell",
+			"command": "cmd",
+			"args": [
+				"/c",
+				"node --test --test-reporter=tap > integration-output.txt 2>&1"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Write full test log",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"test",
+				">",
+				"integration-output.txt",
+				"2>&1"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify Night Watch tests",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--test",
+				"tests/night0.integration.test.js",
+				"tests/ruleCompiler.test.js",
+				"tests/ruleEngine.test.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Capture focused test details",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--test",
+				"--test-reporter=tap",
+				"tests/night0.integration.test.js",
+				"tests/ruleCompiler.test.js",
+				"tests/ruleEngine.test.js",
+				">",
+				"integration-output.txt",
+				"2>&1"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Capture test failure detail",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--test",
+				"--test-reporter=tap",
+				"tests/night0.integration.test.js",
+				"tests/ruleCompiler.test.js",
+				"tests/ruleEngine.test.js",
+				">",
+				"nightwatch-results.txt",
+				"2>&1"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Re-run focused verification",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--test",
+				"tests/night0.integration.test.js",
+				"tests/ruleCompiler.test.js",
+				"tests/ruleEngine.test.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run rule-engine unit tests",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--test",
+				"tests/ruleCompiler.test.js",
+				"tests/ruleEngine.test.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run complete test suite",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"test"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify all backend tests",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"test"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Remove temporary test logs",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"-e",
+				"const fs=require('node:fs'); for (const f of ['integration-output.txt','nightwatch-results.txt']) { try { fs.unlinkSync(f); } catch (e) { if (e.code !== 'ENOENT') throw e; } }"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Clean temporary output files",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"-e",
+				"const fs=require(\"fs\"); [\"integration-output.txt\",\"nightwatch-results.txt\"].forEach(f=>{if(fs.existsSync(f))fs.unlinkSync(f)})"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Delete temporary test logs",
+			"type": "shell",
+			"command": "Remove-Item -LiteralPath integration-output.txt,nightwatch-results.txt",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Inspect test process status",
+			"type": "shell",
+			"command": "Get-CimInstance Win32_Process | Where-Object { $_.Name -eq 'node.exe' } | Select-Object ProcessId,CommandLine",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Stop orphaned test processes",
+			"type": "shell",
+			"command": "$ids = 13560,9808,3928,2396,16720,4388,16744,10400,26824,22272,25808,8308,22316,26400,25792,26072,7628,2120,22932,26780,18776,10696,29572,29812,10396,29148,30004,29816,25388,24432,27208,25596,25528,5124,28212,23060,28844,26620; foreach ($id in $ids) { if (Get-Process -Id $id -ErrorAction SilentlyContinue) { Stop-Process -Id $id -Force } }",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run test suite cleanly",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"test"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "List remaining test processes",
+			"type": "shell",
+			"command": "Get-CimInstance Win32_Process | Where-Object { $_.Name -eq 'node.exe' -and ($_.CommandLine -match '--test|debug-run') } | Select-Object ProcessId,CommandLine",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Stop remaining test runner",
+			"type": "shell",
+			"command": "Stop-Process -Id 9508 -Force; Stop-Process -Id 27980 -Force",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check PDF extraction utility",
+			"type": "shell",
+			"command": "Get-Command pdftotext -ErrorAction SilentlyContinue | Select-Object Name,Source; python -c \"import importlib.util; print('pypdf', bool(importlib.util.find_spec('pypdf'))); print('pdfplumber', bool(importlib.util.find_spec('pdfplumber')))\"",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Locate PDF text extractor",
+			"type": "shell",
+			"command": "Get-Command pdftotext -ErrorAction SilentlyContinue | Select-Object Name,Source",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Extract Night Watch specifications",
+			"type": "shell",
+			"command": "pdftotext -layout \"C:\\Users\\Gadget 360\\Downloads\\BYTECITY_AIHackathon_RUET_CSEFEST_2K27\\problem_set\\Night_Watch_Rule_Language.pdf\" \"C:\\Users\\Gadget 360\\.copilot\\session-state\\5947a182-2312-41f3-ad0a-87c52f2184c2\\files\\rule-language.txt\"; pdftotext -layout \"C:\\Users\\Gadget 360\\Downloads\\BYTECITY_AIHackathon_RUET_CSEFEST_2K27\\problem_set\\Night_Watch_Problem_Statement.pdf\" \"C:\\Users\\Gadget 360\\.copilot\\session-state\\5947a182-2312-41f3-ad0a-87c52f2184c2\\files\\problem-statement.txt\"",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Extract rule language text",
+			"type": "shell",
+			"command": "pdftotext",
+			"args": [
+				"-layout",
+				"C:\\Users\\Gadget 360\\Downloads\\BYTECITY_AIHackathon_RUET_CSEFEST_2K27\\problem_set\\Night_Watch_Rule_Language.pdf",
+				"C:\\Users\\Gadget 360\\.copilot\\session-state\\5947a182-2312-41f3-ad0a-87c52f2184c2\\files\\rule-language.txt"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Extract problem statement text",
+			"type": "shell",
+			"command": "pdftotext",
+			"args": [
+				"-layout",
+				"C:\\Users\\Gadget 360\\Downloads\\BYTECITY_AIHackathon_RUET_CSEFEST_2K27\\problem_set\\Night_Watch_Problem_Statement.pdf",
+				"C:\\Users\\Gadget 360\\.copilot\\session-state\\5947a182-2312-41f3-ad0a-87c52f2184c2\\files\\problem-statement.txt"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run rulebook response checks",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"test"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Re-run complete backend tests",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"test"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check expanded rule compiler",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"test"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify rule compiler changes",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--test",
+				"tests/ruleCompiler.test.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Recheck typed rule values",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--test",
+				"tests/ruleCompiler.test.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Recheck compiler regressions",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--test",
+				"tests/ruleCompiler.test.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run full backend tests",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"test"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Test rule operators",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--test",
+				"tests/ruleCompiler.test.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Recheck operator parsing",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--test",
+				"tests/ruleCompiler.test.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run grouped compiler tests",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--test",
+				"tests/ruleCompiler.test.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run full backend suite after parser updates",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"test"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify concurrency and rulebook changes",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"test"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify Boolean fact phrases",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--test",
+				"tests/ruleCompiler.test.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify internal ledger scenarios",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"test"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Recheck internal ledger scenarios",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"test"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify concurrency correctness",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"test"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Recheck concurrency correctness",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"test"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Recheck concurrent duplicate events",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"test"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Final full backend verification",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"test"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}

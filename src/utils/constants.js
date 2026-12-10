@@ -1,0 +1,3 @@
+const MONEY_OUT_TYPES = new Set(['TRANSFER', 'MFS_CASHOUT', 'CARD_TXN', 'BILL_PAY']);
+const MONEY_IN_TYPES = new Set(['SALARY_CREDIT', 'REMITTANCE_IN']);
+module.exports = { MONEY_OUT_TYPES, MONEY_IN_TYPES };
