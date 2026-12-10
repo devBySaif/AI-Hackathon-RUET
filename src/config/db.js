@@ -1,20 +1,29 @@
 const mongoose = require('mongoose');
 
+let connectionPromise;
+
 async function connectDB() {
   const { MONGODB_URI } = process.env;
 
   if (!MONGODB_URI || MONGODB_URI.includes('<username>')) {
-    console.warn('MongoDB is not configured. Set MONGODB_URI in .env to enable database features.');
-    return;
+    throw new Error('MONGODB_URI is not configured.');
   }
 
-  try {
-    await mongoose.connect(MONGODB_URI);
-    console.log(`MongoDB connected: ${mongoose.connection.host}`);
-  } catch (error) {
-    console.error(`MongoDB connection failed: ${error.message}`);
-    process.exit(1);
+  if (mongoose.connection.readyState === 1) return mongoose.connection;
+
+  if (!connectionPromise) {
+    connectionPromise = mongoose.connect(MONGODB_URI)
+      .then(() => {
+        console.log(`MongoDB connected: ${mongoose.connection.host}`);
+        return mongoose.connection;
+      })
+      .catch((error) => {
+        connectionPromise = undefined;
+        throw error;
+      });
   }
+
+  return connectionPromise;
 }
 
 module.exports = connectDB;
